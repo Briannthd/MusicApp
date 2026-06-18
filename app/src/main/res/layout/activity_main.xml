@@ -87,9 +87,7 @@
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/previous"
-            android:padding="8dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_skip_previous"
+            android:src="@android:drawable/ic_media_previous"
             app:tint="#FFFFFF" />
 
         <ImageButton
@@ -109,9 +107,7 @@
             android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/next"
-            android:padding="8dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_skip_next"
+            android:src="@android:drawable/ic_media_next"
             app:tint="#FFFFFF" />
 
     </LinearLayout>
