@@ -87,15 +87,6 @@ app/src/main/java/com/ptithcm/waveapp/
 
 ---
 
-## Thành viên nhóm
-
-| Họ tên | MSSV | Vai trò |
-|---|---|---|
-|  |  |  |
-|  |  |  |
-
----
-
 ## Giấy phép
 
 Dự án được phát triển phục vụ mục đích học tập tại **PTIT HCM**.
