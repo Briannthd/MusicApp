@@ -87,6 +87,56 @@ app/src/main/java/com/ptithcm/waveapp/
 
 ---
 
+## Cấu hình Firebase
+
+Ứng dụng sử dụng **Firebase Storage**, **Firebase Realtime Database**, **Firebase Auth** và **Firebase Firestore**.
+
+### Bước 1 — Tạo project Firebase
+1. Truy cập [Firebase Console](https://console.firebase.google.com/)
+2. Nhấn **Add project** → đặt tên → tạo project
+
+### Bước 2 — Thêm ứng dụng Android
+1. Trong Firebase Console, chọn **Add app** → chọn **Android**
+2. Nhập Package name: `com.ptithcm.waveapp`
+3. Tải file `google-services.json` về
+4. Đặt file vào thư mục `app/` của project
+
+### Bước 3 — Bật các dịch vụ Firebase
+Trong Firebase Console, bật các dịch vụ sau:
+
+| Dịch vụ | Mục đích |
+|---|---|
+| **Authentication** | Đăng nhập bằng Google |
+| **Firestore Database** | Lưu trữ dữ liệu |
+| **Realtime Database** | Đồng bộ dữ liệu thời gian thực |
+| **Storage** | Lưu file ảnh và nhạc |
+
+### Bước 4 — Cấu hình Storage Rules
+Trong **Firebase Storage → Rules**, cập nhật:
+```
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+```
+
+### Bước 5 — Cấu hình Realtime Database Rules
+Trong **Realtime Database → Rules**:
+```json
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": "auth != null"
+  }
+}
+```
+
+---
+
 ## Giấy phép
 
 Dự án được phát triển phục vụ mục đích học tập tại **PTIT HCM**.
